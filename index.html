@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1 Day to Go 🥁</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥁</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+:root{
+  --honey:#F5D68A;
+  --amber:#E8A838;
+  --rose:#E85D75;
+  --rose-soft:#F4A5B5;
+  --blush:#FFF0ED;
+  --paper:#FDF6EC;
+  --paper-dark:#F3E8D5;
+  --ink:#2A1F1A;
+  --ink-soft:#8B7262;
+  --sage:#7B9E74;
+  --lavender:#B8A9D4;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--honey);color:var(--ink)}
+
+/* ═══ PAPER TEXTURE ═══ */
+body::after{
+  content:'';position:fixed;inset:0;
+  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+}
+
+/* ═══ SUNRISE GRADIENT TOP ═══ */
+.sunrise{
+  position:fixed;top:0;left:0;right:0;height:45vh;
+  background:linear-gradient(180deg,
+    #FFECD2 0%,
+    #FCB69F 25%,
+    #F9A394 40%,
+    rgba(253,246,236,0) 100%
+  );
+  pointer-events:none;z-index:0;
+  opacity:.35;
+}
+
+.page{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:3rem 1.5rem}
+
+/* ═══ TOMORROW BANNER ═══ */
+.tomorrow-banner{
+  text-align:center;
+  padding:4rem 0 3rem;
+  animation:fadeUp .8s ease both;
+}
+.tomorrow-tag{
+  display:inline-block;
+  font-family:'DM Sans',sans-serif;
+  font-size:.65rem;font-weight:600;
+  letter-spacing:.25em;text-transform:uppercase;
+  color:var(--amber);
+  background:rgba(232,168,56,.12);
+  padding:6px 20px;border-radius:20px;
+  margin-bottom:1.5rem;
+}
+.tomorrow-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(5rem,18vw,9rem);
+  font-weight:300;
+  line-height:.85;
+  color:var(--ink);
+  letter-spacing:-.02em;
+}
+.tomorrow-big em{
+  font-style:italic;
+  color:var(--rose);
+  font-weight:500;
+}
+.tomorrow-sub{
+  font-family:'Homemade Apple',cursive;
+  font-size:clamp(.95rem,2.5vw,1.15rem);
+  color:var(--ink-soft);
+  margin-top:1rem;
+  line-height:1.8;
+}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+
+/* ═══ JOURNAL ENTRY ═══ */
+.journal{
+  background:white;
+  border:1px solid var(--paper-dark);
+  border-radius:2px;
+  padding:2.5rem 2rem;
+  margin:2rem 0;
+  position:relative;
+  box-shadow:0 2px 20px rgba(0,0,0,.04),0 1px 3px rgba(0,0,0,.03);
+  animation:fadeUp .8s ease .3s both;
+}
+.journal::before{
+  content:'';position:absolute;left:2.5rem;top:0;bottom:0;width:1px;
+  background:var(--rose-soft);opacity:.4;
+}
+.journal-date{
+  font-family:'DM Sans',sans-serif;
+  font-size:.65rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-bottom:1.5rem;
+  padding-left:1.5rem;
+}
+.journal-line{
+  font-family:'Homemade Apple',cursive;
+  font-size:.95rem;
+  color:var(--ink);
+  line-height:2.6;
+  padding-left:1.5rem;
+  border-bottom:1px solid rgba(232,168,56,.12);
+  padding-bottom:2px;
+  margin-bottom:0;
+}
+.journal-line .scribble{
+  text-decoration:line-through;
+  color:var(--ink-soft);
+  opacity:.5;
+}
+.journal-line .heart{color:var(--rose)}
+.journal-line .drum{
+  display:inline-block;
+  animation:drumWiggle 3s ease-in-out infinite;
+}
+@keyframes drumWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+
+/* ═══ DRUM POSTCARD ═══ */
+.postcard{
+  background:linear-gradient(145deg,#FFF9F0 0%,#FFF0E6 100%);
+  border:2px solid var(--paper-dark);
+  border-radius:4px;
+  padding:2rem;
+  margin:2.5rem 0;
+  display:flex;
+  gap:1.5rem;
+  align-items:center;
+  position:relative;
+  animation:fadeUp .8s ease .6s both;
+}
+.postcard::after{
+  content:'DRUM POST';position:absolute;top:12px;right:14px;
+  font-family:'DM Sans',sans-serif;font-size:.5rem;font-weight:700;
+  letter-spacing:.2em;color:var(--amber);opacity:.4;
+}
+.postcard-stamp{
+  flex-shrink:0;width:80px;height:90px;
+  border:3px solid var(--amber);
+  border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;
+  background:white;
+  cursor:pointer;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+  position:relative;
+}
+.postcard-stamp:hover{transform:rotate(-5deg) scale(1.1)}
+.postcard-stamp::after{
+  content:'stamp me';position:absolute;bottom:-18px;
+  font-family:'Caveat',cursive;font-size:.7rem;color:var(--amber);
+}
+.postcard-msg{
+  flex:1;
+}
+.postcard-to{
+  font-family:'DM Sans',sans-serif;font-size:.6rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);
+  margin-bottom:.5rem;
+}
+.postcard-text{
+  font-family:'Caveat',cursive;
+  font-size:1.2rem;
+  color:var(--ink);
+  line-height:1.6;
+}
+.postcard-text .hl{color:var(--rose);font-weight:600}
+.postcard-from{
+  font-family:'Homemade Apple',cursive;
+  font-size:.85rem;
+  color:var(--amber);
+  margin-top:.8rem;
+  text-align:right;
+}
+
+/* ═══ COUNTDOWN STRIP ═══ */
+.strip{
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+  margin:2.5rem 0;
+  animation:fadeUp .8s ease .9s both;
+}
+.strip-unit{text-align:center}
+.strip-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:700;
+  color:var(--ink);
+  line-height:1;
+}
+.strip-label{
+  font-family:'DM Sans',sans-serif;font-size:.55rem;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink-soft);margin-top:4px;
+}
+.strip-sep{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.5rem;color:var(--rose-soft);
+  align-self:flex-start;line-height:1;
+  animation:blink 1.2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ═══ THINGS I'M FEELING ═══ */
+.feelings{
+  margin:2.5rem 0;
+  animation:fadeUp .8s ease 1.2s both;
+}
+.feelings-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-style:italic;
+  color:var(--ink);
+  text-align:center;
+  margin-bottom:1.2rem;
+}
+.feeling-bubble-wrap{
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;
+}
+.feeling-bubble{
+  background:white;
+  border:1.5px solid var(--paper-dark);
+  border-radius:30px;
+  padding:8px 18px;
+  font-family:'Caveat',cursive;
+  font-size:1rem;
+  color:var(--ink-soft);
+  transition:all .4s cubic-bezier(.34,1.56,.64,1);
+  cursor:default;
+}
+.feeling-bubble:hover{
+  border-color:var(--rose);
+  color:var(--rose);
+  transform:translateY(-3px) rotate(-2deg);
+  box-shadow:0 4px 16px rgba(232,93,117,.1);
+}
+.feeling-bubble .emoji{margin-right:4px}
+
+/* ═══ SIGN OFF ═══ */
+.signoff{
+  text-align:center;
+  padding:3rem 0 4rem;
+  animation:fadeUp .8s ease 1.5s both;
+}
+.signoff-text{
+  font-family:'Caveat',cursive;
+  font-size:1.4rem;
+  color:var(--ink);
+  line-height:1.6;
+  max-width:380px;
+  margin:0 auto;
+}
+.signoff-text .rose{color:var(--rose)}
+.signoff-name{
+  font-family:'Homemade Apple',cursive;
+  font-size:1rem;
+  color:var(--amber);
+  margin-top:1.5rem;
+}
+.signoff-emoji{
+  font-size:2rem;margin-top:.5rem;
+  animation:drumWiggle 3s ease-in-out infinite;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:500px){
+  .postcard{flex-direction:column;text-align:center}
+  .postcard-from{text-align:center}
+  .postcard-stamp::after{display:none}
+  .journal{padding:2rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="sunrise"></div>
+
+<div class="page">
+
+  <!-- TOMORROW BANNER -->
+  <div class="tomorrow-banner">
+    <div class="tomorrow-tag">🥁 The Night Before</div>
+    <h1 class="tomorrow-big"><em>Tomorrow</em></h1>
+    <p class="tomorrow-sub">
+      one more sunrise and then<br>
+      I'm all yours, Nandini.
+    </p>
+  </div>
+
+  <!-- JOURNAL ENTRY -->
+  <div class="journal">
+    <div class="journal-date">Friday Night · The Night Before Our Date</div>
+    <p class="journal-line">
+      Okay so tomorrow is actually happening.
+    </p>
+    <p class="journal-line">
+      The drum <span class="drum">🥁</span> is packed and ready.
+    </p>
+    <p class="journal-line">
+      <span class="scribble">I'm not nervous.</span> I'm a little nervous.
+    </p>
+    <p class="journal-line">
+      Tried on 3 outfits. <span class="scribble">5 outfits.</span> It was 5.
+    </p>
+    <p class="journal-line">
+      She's going to carry me in the drum tomorrow
+    </p>
+    <p class="journal-line">
+      and honestly? <span class="heart">I wouldn't want to be</span>
+    </p>
+    <p class="journal-line">
+      <span class="heart">anywhere else.</span>
+    </p>
+    <p class="journal-line">
+      Tomorrow I get to see her smile in person.
+    </p>
+    <p class="journal-line">
+      <span class="scribble">That's kind of</span> That's really something. <span class="heart">♥</span>
+    </p>
+  </div>
+
+  <!-- DRUM POSTCARD -->
+  <div class="postcard">
+    <div class="postcard-stamp" id="stamp" onclick="stampTap()">🥁</div>
+    <div class="postcard-msg">
+      <div class="postcard-to">A Message from the Drum</div>
+      <p class="postcard-text">
+        Dear Nandini,<br>
+        I've been making room in here for <span class="hl">extra butterflies</span> — yours AND mine.<br>
+        Please carry gently tomorrow. <br>The contents are <span class="hl">fragile</span> (and a little smitten).
+      </p>
+      <div class="postcard-from">— The Blue Drum 🥁</div>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN STRIP -->
+  <div class="strip" id="countdownStrip">
+    <div class="strip-unit">
+      <div class="strip-num" id="cHrs">00</div>
+      <div class="strip-label">Hours</div>
+    </div>
+    <div class="strip-sep">:</div>
+    <div class="strip-unit">
+      <div class="strip-num" id="cMin">00</div>
+      <div class="strip-label">Minutes</div>
+    </div>
+    <div class="strip-sep">:</div>
+    <div class="strip-unit">
+      <div class="strip-num" id="cSec">00</div>
+      <div class="strip-label">Seconds</div>
+    </div>
+  </div>
+
+  <!-- FEELINGS -->
+  <div class="feelings">
+    <div class="feelings-title">Things I'm Feeling Right Now</div>
+    <div class="feeling-bubble-wrap">
+      <div class="feeling-bubble"><span class="emoji">🦋</span> butterflies (so many)</div>
+      <div class="feeling-bubble"><span class="emoji">😊</span> can't stop smiling</div>
+      <div class="feeling-bubble"><span class="emoji">🥁</span> drum vibrations</div>
+      <div class="feeling-bubble"><span class="emoji">😳</span> a lil nervous</div>
+      <div class="feeling-bubble"><span class="emoji">💕</span> very excited to see you</div>
+      <div class="feeling-bubble"><span class="emoji">🫠</span> melting already</div>
+      <div class="feeling-bubble"><span class="emoji">⏰</span> checking the time too often</div>
+      <div class="feeling-bubble"><span class="emoji">🤭</span> she has no idea</div>
+    </div>
+  </div>
+
+  <!-- SIGN OFF -->
+  <div class="signoff">
+    <p class="signoff-text">
+      One more sleep, Nandini.<br>
+      Tomorrow the drum arrives at your door,<br>
+      carried by <span class="rose">you</span>, holding <span class="rose">me</span>,<br>
+      and a full Saturday of us begins.<br><br>
+      Sleep well tonight. Tomorrow's <span class="rose">ours</span>.
+    </p>
+    <div class="signoff-name">— Anand</div>
+    <div class="signoff-emoji">🥁💕</div>
+  </div>
+
+</div>
+
+<script>
+/* Countdown — target: tomorrow 11:30 AM */
+function getNextSaturday(){
+  const now=new Date();
+  const sat=new Date(now);
+  sat.setDate(sat.getDate()+1);
+  sat.setHours(11,30,0,0);
+  return sat;
+}
+const target=getNextSaturday();
+function tick(){
+  const now=new Date();
+  let diff=Math.max(0,target-now);
+  const h=Math.floor(diff/3600000);diff%=3600000;
+  const m=Math.floor(diff/60000);diff%=60000;
+  const s=Math.floor(diff/1000);
+  document.getElementById('cHrs').textContent=String(h).padStart(2,'0');
+  document.getElementById('cMin').textContent=String(m).padStart(2,'0');
+  document.getElementById('cSec').textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+/* Stamp tap */
+const stampMsgs=["*drumroll*","pick me up gently!","I'm excited in here!","🦋🥁🦋","tomorrow tomorrow!","your drum is ready","handle with love 💕"];
+let stampIdx=0;
+function stampTap(){
+  const stamp=document.getElementById('stamp');
+  stamp.style.transform='rotate(-10deg) scale(1.2)';
+  setTimeout(()=>stamp.style.transform='',400);
+  stampIdx=(stampIdx+1)%stampMsgs.length;
+  const tip=document.createElement('div');
+  tip.textContent=stampMsgs[stampIdx];
+  tip.style.cssText=`position:absolute;bottom:calc(100% + 20px);left:50%;transform:translateX(-50%);font-family:Caveat,cursive;font-size:1rem;color:#E85D75;white-space:nowrap;animation:fadeUp .6s ease both;pointer-events:none`;
+  stamp.parentElement.style.position='relative';
+  stamp.parentElement.appendChild(tip);
+  setTimeout(()=>tip.remove(),1200);
+}
+</script>
+</body>
+</html>
